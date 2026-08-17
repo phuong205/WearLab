@@ -181,10 +181,27 @@ const sampleUsers = [
   }
 ];
 
+async function connectWithRetry(uri, retries = 10, delay = 3000) {
+  for (let i = 0; i < retries; i++) {
+    try {
+      await mongoose.connect(uri);
+      console.log('Connected to MongoDB');
+      return;
+    } catch (err) {
+      console.log(`MongoDB connection attempt ${i + 1}/${retries} failed: ${err.message}`);
+      if (i < retries - 1) {
+        console.log(`Retrying in ${delay / 1000}s...`);
+        await new Promise(resolve => setTimeout(resolve, delay));
+      } else {
+        throw err;
+      }
+    }
+  }
+}
+
 async function seedDatabase() {
   try {
-    await mongoose.connect(mongoURI);
-    console.log('Connected to MongoDB');
+    await connectWithRetry(mongoURI);
 
     // Clear existing data
     await Product.deleteMany({});
@@ -210,9 +227,11 @@ async function seedDatabase() {
     console.log('Admin: admin@example.com / Admin@123');
     console.log('User: user@example.com / User@123');
 
-    process.exit(0);
+    await mongoose.disconnect();
+    console.log('Disconnected from MongoDB');
   } catch (error) {
     console.error('Error seeding database:', error);
+    await mongoose.disconnect();
     process.exit(1);
   }
 }

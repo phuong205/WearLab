@@ -1,16 +1,58 @@
-# 👗 Fashion Store - Web Bán Quần Áo Chuyên Nghiệp
+# ⭐ BẮT ĐẦU NHANH — DÀNH CHO NGƯỜI MỚI (CHỈ CẦN DOCKER)
 
-Ứng dụng web bán quần áo đầy đủ chức năng với backend Node.js/Express, MongoDB, frontend React/Vite.
+## 🚀 Cách chạy dự án này (1 lệnh duy nhất)
 
-## 🚀 Chạy nhanh với Docker (Khuyến cáo)
+Nếu bạn **mới clone dự án** và **chưa cài bất cứ thứ gì**, chỉ cần:
 
-Chỉ cần **1 lệnh**:
+### Bước 1: Cài Docker
+
+- **Windows**: Cài [Docker Desktop](https://www.docker.com/products/docker-desktop/) rồi mở lên (đợi Docker báo "Engine running")
+- **macOS**: Cài Docker Desktop tương tự
+- **Linux**: Cài Docker Engine + Docker Compose
+
+### Bước 2: Mở terminal tại thư mục dự án
+
+```bash
+cd ten-thu-muc-du-an
+```
+
+### Bước 3: Chạy 1 lệnh
 
 ```bash
 docker-compose up
 ```
 
-**Thế là xong!** 🎉 Tất cả sẽ tự động khởi động:
+**Lần đầu sẽ mất 1-3 phút** để tải images và cài dependencies. Từ lần sau chỉ mất ~10 giây.
+
+### Bước 4: Mở trình duyệt
+
+Truy cập: **http://localhost:5174**
+
+Dữ liệu mẫu đã được **seed tự động**:
+- Admin: `admin@example.com` / `Admin@123`
+- User: `user@example.com` / `User@123`
+
+### Bước 5: Dừng ứng dụng
+
+```bash
+# Dừng (giữ dữ liệu)
+docker-compose down
+
+# Dừng và xóa toàn bộ dữ liệu (kể cả MongoDB)
+docker-compose down -v
+```
+
+---
+
+## 📖 Hướng dẫn chi tiết đầy đủ
+
+### 🚀 Chạy nhanh với Docker (Khuyến cáo)
+
+```bash
+docker-compose up
+```
+
+**Tự động seed dữ liệu sẵn!** 🎉 Không cần chạy seed thủ công. Tất cả sẽ tự động khởi động:
 - Frontend: http://localhost:5174
 - Backend API: http://localhost:5000
 - MongoDB: localhost:27017
@@ -211,7 +253,7 @@ MIT License - Tự do sử dụng và phát triển
 ## 👤 Hỗ trợ
 
 Nếu có vấn đề, hãy kiểm tra:
-1. MongoDB có chạy không?
+1. Docker có chạy không? (`docker info`)
 2. Ports 5000, 5174, 27017 có trống không?
-3. Dependencies đã cài đặt chưa? (`npm --prefix backend install` và `npm --prefix frontend install`)
+3. Dependencies đã cài đặt chưa?
 4. Environment variables có đặt không? (tùy chọn)
